@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تيكو شورت السعودية</title>
+  <meta name="theme-color" content="#0b6b2f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="تيكو شورت">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+  <style>
+    :root { --bg:#0b110d; --card:#131d17; --accent:#0b6b2f; --text:#f3f7f4; --muted:#9fb0a5; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+    header { display:flex; align-items:center; gap:10px; padding:14px 16px; background:#0f1812; border-bottom:1px solid #1f2e24; }
+    header img { width:36px; height:36px; border-radius:10px; object-fit:cover; }
+    main { padding:16px; max-width:680px; margin:auto; display:grid; gap:12px; }
+    .card { background:var(--card); border:1px solid #203025; border-radius:14px; padding:14px; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 14px; font-weight:600; cursor:pointer; }
+    button.secondary { background:#233128; }
+    .muted { color:var(--muted); font-size:13px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    ul { margin:8px 0 0; padding-right:18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./icon-192.png" alt="تيكو شورت السعودية">
+    <div>
+      <strong>تيكو شورت السعودية</strong>
+      <div class="muted" id="roleLabel">الوضع: ضيف</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h3>الصندوق الوارد</h3>
+      <p class="muted">مرحباً بك في تيكو شورت السعودية. المتابعة متاحة للأعضاء بدون حظر تلقائي.</p>
+    </section>
+
+    <section class="card">
+      <h3>الحساب والصلاحيات</h3>
+      <div class="row">
+        <button onclick="setRole('guest')" class="secondary">دخول كضيف</button>
+        <button onclick="setRole('member')" class="secondary">دخول كعضو</button>
+        <button onclick="loginOwner()">دخول المالك (PIN)</button>
+      </div>
+      <div id="ownerPanel" style="display:none; margin-top:12px;">
+        <div class="row">
+          <input id="targetUser" placeholder="اسم/معرّف الحساب" style="padding:9px;border-radius:8px;border:1px solid #2c4033;background:#0d1410;color:#fff;">
+          <button onclick="ownerAction('ban')">حظر/تبنيد (للمالك فقط)</button>
+        </div>
+        <ul id="auditLog" class="muted"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>محفظة تيكور (تجريبية محلية)</h3>
+      <p class="muted">الرصيد الحالي: <strong id="coinsCount">0</strong> تيكور — الربط الفعلي بالدفع والاشتراكات يتطلب خادماً خلفياً.</p>
+      <button onclick="addDemoCoins()">إضافة رصيد تجريبي (+50)</button>
+    </section>
+  </main>
+
+  <script>
+    const OWNER_PIN = '2026'; // غيّره قبل النشر الفعلي
+    const state = {
+      role: localStorage.getItem('tiko_role') || 'guest',
+      coins: Number(localStorage.getItem('tiko_coins') || 0),
+      logs: JSON.parse(localStorage.getItem('tiko_audit_logs') || '[]')
+    };
+
+    function canModerate() {
+      return state.role === 'owner';
+    }
+
+    function setRole(role) {
+      state.role = role;
+      localStorage.setItem('tiko_role', role);
+      render();
+    }
+
+    function loginOwner() {
+      const pin = prompt('أدخل رمز المالك:');
+      if (pin === OWNER_PIN) setRole('owner');
+      else alert('الرمز غير صحيح');
+    }
+
+    function ownerAction(type) {
+      if (!canModerate()) return alert('هذا الإجراء حصري لمالك التطبيق فقط.');
+      const target = document.getElementById('targetUser').value.trim() || 'حساب غير محدد';
+      const entry = `${new Date().toLocaleTimeString('ar-SA')} — ${type}: ${target}`;
+      state.logs.unshift(entry);
+      localStorage.setItem('tiko_audit_logs', JSON.stringify(state.logs.slice(0, 30)));
+      render();
+    }
+
+    function addDemoCoins() {
+      if (state.role === 'guest') return alert('سجّل الدخول أولاً لاستخدام المحفظة.');
+      state.coins += 50;
+      localStorage.setItem('tiko_coins', String(state.coins));
+      render();
+    }
+
+    function render() {
+      const map = { guest: 'ضيف', member: 'عضو', owner: 'المالك (صلاحيات كاملة)' };
+      document.getElementById('roleLabel').textContent = `الوضع: ${map[state.role] || 'ضيف'}`;
+      document.getElementById('ownerPanel').style.display = canModerate() ? 'block' : 'none';
+      document.getElementById('coinsCount').textContent = state.coins;
+      document.getElementById('auditLog').innerHTML = state.logs.map(l => `<li>${l}</li>`).join('');
+    }
+
+    render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.error('SW error:', err));
+      });
+    }
+  </script>
+</body>
+</html>
