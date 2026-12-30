@@ -1,124 +1,276 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تيكو شورت السعودية</title>
-  <meta name="theme-color" content="#0b6b2f">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="تيكو شورت">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b140f" />
   <style>
-    :root { --bg:#0b110d; --card:#131d17; --accent:#0b6b2f; --text:#f3f7f4; --muted:#9fb0a5; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
-    header { display:flex; align-items:center; gap:10px; padding:14px 16px; background:#0f1812; border-bottom:1px solid #1f2e24; }
-    header img { width:36px; height:36px; border-radius:10px; object-fit:cover; }
-    main { padding:16px; max-width:680px; margin:auto; display:grid; gap:12px; }
-    .card { background:var(--card); border:1px solid #203025; border-radius:14px; padding:14px; }
-    button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 14px; font-weight:600; cursor:pointer; }
-    button.secondary { background:#233128; }
-    .muted { color:var(--muted); font-size:13px; }
-    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-    ul { margin:8px 0 0; padding-right:18px; }
+    :root {
+      --bg: #0b0e0c;
+      --card: #151917;
+      --card-2: #1c221f;
+      --border: #26302b;
+      --text: #f1f5f3;
+      --muted: #9aa6a0;
+      --green: #147a43;
+      --green-bright: #1ea65b;
+      --amber-bg: #2b210b;
+      --amber-text: #f3c44d;
+      --danger: #5c1d28;
+    }
+    [data-theme="light"] {
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --card-2: #eef2f0;
+      --border: #d5ddd8;
+      --text: #111714;
+      --muted: #56635c;
+      --amber-bg: #fff3cd;
+      --amber-text: #7a5600;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,14,12,.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .avatar-sm {
+      width: 34px; height: 34px; border-radius: 999px;
+      background: var(--green); color: #fff; font-weight: 700;
+      display: grid; place-items: center; font-size: 13px;
+    }
+    .pill-warn {
+      background: var(--amber-bg); color: var(--amber-text);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .sub-bar {
+      padding: 8px 14px; display: flex; gap: 8px; align-items: center;
+      border-bottom: 1px solid var(--border); background: var(--bg);
+    }
+    .chip {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .chip.active { background: #fff; color: #0b0e0c; font-weight: 700; }
+    .container { padding: 14px; max-width: 680px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; display: grid; gap: 12px;
+    }
+    .btn {
+      border: 0; border-radius: 12px; padding: 12px 16px;
+      font-weight: 700; cursor: pointer; font-size: 14px;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #ffd6de; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .banner {
+      height: 120px; border-radius: 16px;
+      background: linear-gradient(135deg, #0d3b22, #177242);
+      padding: 12px; display: flex; align-items: flex-start;
+    }
+    .profile-head { text-align: center; margin-top: -54px; display: grid; gap: 8px; justify-items: center; }
+    .avatar-lg {
+      width: 96px; height: 96px; border-radius: 999px;
+      background: var(--green); border: 4px solid var(--card);
+      color: #fff; font-size: 28px; font-weight: 800; display: grid; place-items: center;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stat { background: var(--card-2); border-radius: 12px; padding: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .empty { text-align: center; padding: 48px 16px; display: grid; gap: 10px; justify-items: center; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px;
+    }
+    .nav-btn {
+      background: none; border: 0; color: var(--muted); font-size: 11px;
+      display: grid; gap: 4px; justify-items: center; cursor: pointer; position: relative;
+    }
+    .nav-btn.active { color: var(--green-bright); font-weight: 700; }
+    .badge {
+      position: absolute; top: -2px; right: 22%;
+      background: #e0243c; color: #fff; border-radius: 999px;
+      padding: 1px 6px; font-size: 10px; font-weight: 700;
+    }
+    .hidden { display: none !important; }
+    input[type="text"] {
+      width: 100%; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 12px; padding: 12px;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <img src="./icon-192.png" alt="تيكو شورت السعودية">
-    <div>
-      <strong>تيكو شورت السعودية</strong>
-      <div class="muted" id="roleLabel">الوضع: ضيف</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="avatar-sm">SA</div>
+      <div>
+        <div style="font-weight:700;font-size:14px;">تيكو شورت السعودية</div>
+        <div class="muted" id="top-balance">0 تيكور</div>
+      </div>
     </div>
+    <span class="pill-warn" id="mode-pill">وضع الضيف · مقيد</span>
   </header>
 
-  <main>
-    <section class="card">
-      <h3>الصندوق الوارد</h3>
-      <p class="muted">مرحباً بك في تيكو شورت السعودية. المتابعة متاحة للأعضاء بدون حظر تلقائي.</p>
+  <div class="sub-bar">
+    <button class="chip active">الكل</button>
+    <button class="chip">فيديو</button>
+  </div>
+
+  <main class="container">
+    <!-- الرئيسية -->
+    <section id="tab-home" class="card">
+      <div class="empty">
+        <div style="font-size:36px;">🎞️</div>
+        <div style="font-weight:800;font-size:18px;">المنصة فارغة حالياً</div>
+        <div class="muted">لا توجد مقاطع أو أصوات مسبقة. يمكنك نشر أول فيديو أو منشور من اختيارك الآن.</div>
+        <button class="btn btn-green" onclick="restrictedNotice()">نشر فيديو الآن</button>
+      </div>
     </section>
 
-    <section class="card">
-      <h3>الحساب والصلاحيات</h3>
+    <!-- الصندوق الوارد -->
+    <section id="tab-inbox" class="card hidden">
       <div class="row">
-        <button onclick="setRole('guest')" class="secondary">دخول كضيف</button>
-        <button onclick="setRole('member')" class="secondary">دخول كعضو</button>
-        <button onclick="loginOwner()">دخول المالك (PIN)</button>
+        <h2 style="margin:0;font-size:20px;">الصندوق الوارد</h2>
+        <button class="btn btn-green" style="padding:8px 12px;font-size:12px;" onclick="markRead()">تحديد الكل كمقروء</button>
       </div>
-      <div id="ownerPanel" style="display:none; margin-top:12px;">
-        <div class="row">
-          <input id="targetUser" placeholder="اسم/معرّف الحساب" style="padding:9px;border-radius:8px;border:1px solid #2c4033;background:#0d1410;color:#fff;">
-          <button onclick="ownerAction('ban')">حظر/تبنيد (للمالك فقط)</button>
-        </div>
-        <ul id="auditLog" class="muted"></ul>
+      <div class="muted">تنبيهات المتابعين والنشاط الحقيقي بعد النشر</div>
+      <div class="grid-2">
+        <button class="btn btn-green" id="btn-activity" onclick="switchInbox('activity')">النشاط <span id="activity-count">1</span></button>
+        <button class="btn btn-dark" id="btn-followers" onclick="switchInbox('followers')">المتابعون 0</button>
+      </div>
+      <div id="inbox-activity" class="card" style="background:var(--card-2);">
+        <div style="font-weight:700;">بوت تيكو الترحيبي @tiko_welcome</div>
+        <div class="muted">أهلاً ضيف تيكو في تيكو شورت السعودية. هذا التطبيق لا يحتوي على بوتات تفاعل آلية؛ ستظهر المتابعات والأنشطة هنا فقط من التفاعل الحقيقي بعد النشر.</div>
+      </div>
+      <div id="inbox-followers" class="card hidden" style="background:var(--card-2);">
+        <div class="muted" style="text-align:center;">لا توجد تنبيهات متابعين حالياً.</div>
       </div>
     </section>
 
-    <section class="card">
-      <h3>محفظة تيكور (تجريبية محلية)</h3>
-      <p class="muted">الرصيد الحالي: <strong id="coinsCount">0</strong> تيكور — الربط الفعلي بالدفع والاشتراكات يتطلب خادماً خلفياً.</p>
-      <button onclick="addDemoCoins()">إضافة رصيد تجريبي (+50)</button>
+    <!-- حسابي -->
+    <section id="tab-profile" class="card hidden">
+      <div class="banner">
+        <button class="btn btn-dark" style="padding:6px 12px;font-size:12px;" onclick="restrictedNotice()">تغيير البنر</button>
+      </div>
+      <div class="profile-head">
+        <div class="avatar-lg">SA</div>
+        <button class="btn btn-dark" style="padding:6px 14px;font-size:12px;" onclick="restrictedNotice()">تغيير الصورة</button>
+        <div style="font-size:22px;font-weight:800;">ضيف تيكو</div>
+        <div class="muted">@guest_302247</div>
+        <div class="muted">لا توجد سيرة ذاتية بعد.</div>
+        <button class="btn btn-dark" style="width:100%;" onclick="restrictedNotice()">تعديل الملف الشخصي</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div style="font-weight:800;">0</div><div class="muted">أتابع</div></div>
+        <div class="stat"><div style="font-weight:800;">0</div><div class="muted">المتابعون</div></div>
+        <div class="stat"><div style="font-weight:800;">0</div><div class="muted">إعجابات</div></div>
+      </div>
+      <div class="card" style="background:var(--card-2);text-align:center;font-weight:700;">🪙 رصيد تيكور: 0</div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="tab-settings" class="grid hidden" style="gap:14px;">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div style="font-weight:800;font-size:18px;color:var(--amber-text);">شحن عملة تيكور والمحفظة</div>
+            <div style="font-size:22px;font-weight:800;">0 تيكور</div>
+          </div>
+          <div class="muted">إيرادات المدير المالي<br><strong style="color:var(--green-bright);">0.00 ر.س</strong></div>
+        </div>
+        <div class="card" style="background:var(--amber-bg);color:var(--amber-text);font-size:13px;">
+          حساب الضيف مقيد الصلاحيات: لا يمكن شحن أو تحويل تيكور، ولا تعديل الإعدادات أو النشر حتى إنشاء حساب أو تسجيل الدخول.
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-dark" onclick="restrictedNotice()">100 تيكور<br><span class="muted">12.99 ر.س</span></button>
+          <button class="btn btn-dark" onclick="restrictedNotice()">500 تيكور<br><span class="muted">24.99 ر.س</span></button>
+          <button class="btn btn-dark" onclick="restrictedNotice()">2,000 تيكور<br><span class="muted">59.99 ر.س</span></button>
+          <button class="btn btn-dark" onclick="restrictedNotice()">5,000 تيكور<br><span class="muted">99.99 ر.س</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;">العضويات الشهرية</div>
+        <button class="btn btn-dark" style="text-align:right;" onclick="restrictedNotice()">برونزية · 19.99 ر.س</button>
+        <button class="btn btn-dark" style="text-align:right;" onclick="restrictedNotice()">فضية · 49.99 ر.س</button>
+        <button class="btn btn-dark" style="text-align:right;" onclick="restrictedNotice()">ذهبية · 99.99 ر.س</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;">نشر إعلان في تيكو (مراجعة الطاقم)</div>
+        <input type="text" placeholder="عنوان الإعلان" />
+        <button class="btn btn-green" onclick="restrictedNotice()">إرسال للمراجعة والرسوم</button>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <span class="muted">العرض (سوداء / بيضاء)</span>
+          <button class="btn btn-dark" onclick="toggleTheme()">تبديل الوضع</button>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-dark" onclick="exportJson()">تصدير JSON</button>
+          <button class="btn btn-dark" onclick="restrictedNotice()">استيراد</button>
+        </div>
+        <button class="btn btn-danger" onclick="restrictedNotice()">حذف الحساب</button>
+      </div>
     </section>
   </main>
 
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="openTab('home', this)">▶<span>الرئيسية</span></button>
+    <button class="nav-btn" data-tab="inbox" onclick="openTab('inbox', this)">
+      <span class="badge" id="nav-badge">1</span>📥<span>الصندوق الوارد</span>
+    </button>
+    <button class="nav-btn" onclick="restrictedNotice()">➕<span>نشر</span></button>
+    <button class="nav-btn" data-tab="profile" onclick="openTab('profile', this)">👤<span>حسابي</span></button>
+    <button class="nav-btn" data-tab="settings" onclick="openTab('settings', this)">⚙️<span>الإعدادات</span></button>
+  </nav>
+
   <script>
-    const OWNER_PIN = '2026'; // غيّره قبل النشر الفعلي
-    const state = {
-      role: localStorage.getItem('tiko_role') || 'guest',
-      coins: Number(localStorage.getItem('tiko_coins') || 0),
-      logs: JSON.parse(localStorage.getItem('tiko_audit_logs') || '[]')
-    };
-
-    function canModerate() {
-      return state.role === 'owner';
-    }
-
-    function setRole(role) {
-      state.role = role;
-      localStorage.setItem('tiko_role', role);
-      render();
-    }
-
-    function loginOwner() {
-      const pin = prompt('أدخل رمز المالك:');
-      if (pin === OWNER_PIN) setRole('owner');
-      else alert('الرمز غير صحيح');
-    }
-
-    function ownerAction(type) {
-      if (!canModerate()) return alert('هذا الإجراء حصري لمالك التطبيق فقط.');
-      const target = document.getElementById('targetUser').value.trim() || 'حساب غير محدد';
-      const entry = `${new Date().toLocaleTimeString('ar-SA')} — ${type}: ${target}`;
-      state.logs.unshift(entry);
-      localStorage.setItem('tiko_audit_logs', JSON.stringify(state.logs.slice(0, 30)));
-      render();
-    }
-
-    function addDemoCoins() {
-      if (state.role === 'guest') return alert('سجّل الدخول أولاً لاستخدام المحفظة.');
-      state.coins += 50;
-      localStorage.setItem('tiko_coins', String(state.coins));
-      render();
-    }
-
-    function render() {
-      const map = { guest: 'ضيف', member: 'عضو', owner: 'المالك (صلاحيات كاملة)' };
-      document.getElementById('roleLabel').textContent = `الوضع: ${map[state.role] || 'ضيف'}`;
-      document.getElementById('ownerPanel').style.display = canModerate() ? 'block' : 'none';
-      document.getElementById('coinsCount').textContent = state.coins;
-      document.getElementById('auditLog').innerHTML = state.logs.map(l => `<li>${l}</li>`).join('');
-    }
-
-    render();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(err => console.error('SW error:', err));
+    function openTab(tab, el) {
+      ['home','inbox','profile','settings'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+    function switchInbox(mode) {
+      document.getElementById('inbox-activity').classList.toggle('hidden', mode !== 'activity');
+      document.getElementById('inbox-followers').classList.toggle('hidden', mode !== 'followers');
+      document.getElementById('btn-activity').className = 'btn ' + (mode === 'activity' ? 'btn-green' : 'btn-dark');
+      document.getElementById('btn-followers').className = 'btn ' + (mode === 'followers' ? 'btn-green' : 'btn-dark');
+    }
+    function markRead() {
+      document.getElementById('nav-badge').classList.add('hidden');
+      document.getElementById('activity-count').textContent = '0';
+    }
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    }
+    function restrictedNotice() {
+      alert('حساب الضيف مقيد الصلاحيات؛ يلزم تسجيل الدخول أو إنشاء حساب.');
+    }
+    function exportJson() {
+      const blob = new Blob([JSON.stringify({ app: 'tiko-short-sa', mode: 'guest', balance: 0 }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'tiko-short-sa.json'; a.click();
+      URL.revokeObjectURL(url);
     }
   </script>
 </body>
