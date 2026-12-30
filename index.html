@@ -1,277 +1,440 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تيكو شورت السعودية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>تيكو شورت</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b140f" />
+  <meta name="theme-color" content="#7dd3fc" />
   <style>
     :root {
-      --bg: #0b0e0c;
-      --card: #151917;
-      --card-2: #1c221f;
-      --border: #26302b;
-      --text: #f1f5f3;
-      --muted: #9aa6a0;
-      --green: #147a43;
-      --green-bright: #1ea65b;
-      --amber-bg: #2b210b;
-      --amber-text: #f3c44d;
-      --danger: #5c1d28;
+      --sky: #7dd3fc;
+      --sky-light: #e0f2fe;
+      --pink: #f9a8d4;
+      --pink-light: #fce7f3;
+      --bg: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: rgba(148, 163, 184, 0.25);
+      --grad: linear-gradient(135deg, #38bdf8, #f472b6);
     }
-    [data-theme="light"] {
-      --bg: #f4f6f5;
-      --card: #ffffff;
-      --card-2: #eef2f0;
-      --border: #d5ddd8;
-      --text: #111714;
-      --muted: #56635c;
-      --amber-bg: #fff3cd;
-      --amber-text: #7a5600;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
     }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11,14,12,.94); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+
+    /* غلاف وصورة التطبيق */
+    .app-cover {
+      background: var(--grad);
+      padding: 28px 20px 24px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+      color: #fff;
     }
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .avatar-sm {
-      width: 34px; height: 34px; border-radius: 999px;
-      background: var(--green); color: #fff; font-weight: 700;
-      display: grid; place-items: center; font-size: 13px;
+
+    .app-logo {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      font-size: 34px;
+      font-weight: 900;
+      color: #ec4899;
+      border: 3px solid rgba(255, 255, 255, 0.8);
     }
-    .pill-warn {
-      background: var(--amber-bg); color: var(--amber-text);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+
+    .app-cover h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
     }
-    .sub-bar {
-      padding: 8px 14px; display: flex; gap: 8px; align-items: center;
-      border-bottom: 1px solid var(--border); background: var(--bg);
+
+    .app-cover p {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-top: 4px;
     }
-    .chip {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
+
+    /* شاشة تسجيل الدخول وإنشاء الحساب */
+    .auth-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 32px;
     }
-    .chip.active { background: #fff; color: #0b0e0c; font-weight: 700; }
-    .container { padding: 14px; max-width: 680px; margin: 0 auto; display: grid; gap: 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; display: grid; gap: 12px;
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid #fff;
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 32px rgba(244, 114, 182, 0.15);
     }
-    .btn {
-      border: 0; border-radius: 12px; padding: 12px 16px;
-      font-weight: 700; cursor: pointer; font-size: 14px;
+
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 18px;
     }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: var(--danger); color: #ffd6de; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .banner {
-      height: 120px; border-radius: 16px;
-      background: linear-gradient(135deg, #0d3b22, #177242);
-      padding: 12px; display: flex; align-items: flex-start;
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
     }
-    .profile-head { text-align: center; margin-top: -54px; display: grid; gap: 8px; justify-items: center; }
-    .avatar-lg {
-      width: 96px; height: 96px; border-radius: 999px;
-      background: var(--green); border: 4px solid var(--card);
-      color: #fff; font-size: 28px; font-weight: 800; display: grid; place-items: center;
+
+    .tab-btn.active {
+      background: #fff;
+      color: #0284c7;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-    .stat { background: var(--card-2); border-radius: 12px; padding: 10px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .empty { text-align: center; padding: 48px 16px; display: grid; gap: 10px; justify-items: center; }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .field input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: var(--grad);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.35);
+      margin-top: 6px;
+    }
+
+    .btn-guest {
+      width: 100%;
+      padding: 11px;
+      border: 1.5px solid var(--pink);
+      border-radius: 14px;
+      background: var(--pink-light);
+      color: #be185d;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      text-align: center;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    /* الواجهة الرئيسية بعد الدخول */
+    .app-main {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding-bottom: 76px;
+    }
+
+    .top-bar {
+      background: var(--grad);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.22);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #fff;
+      color: #ec4899;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .user-badge {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .feed-card {
+      margin: 18px 16px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px 18px;
+      text-align: center;
+      border: 1px solid #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: var(--card); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px 14px;
     }
-    .nav-btn {
-      background: none; border: 0; color: var(--muted); font-size: 11px;
-      display: grid; gap: 4px; justify-items: center; cursor: pointer; position: relative;
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
     }
-    .nav-btn.active { color: var(--green-bright); font-weight: 700; }
-    .badge {
-      position: absolute; top: -2px; right: 22%;
-      background: #e0243c; color: #fff; border-radius: 999px;
-      padding: 1px 6px; font-size: 10px; font-weight: 700;
+
+    .nav-item.active {
+      color: #0284c7;
     }
-    .hidden { display: none !important; }
-    input[type="text"] {
-      width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 12px; padding: 12px;
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="avatar-sm">SA</div>
-      <div>
-        <div style="font-weight:700;font-size:14px;">تيكو شورت السعودية</div>
-        <div class="muted" id="top-balance">0 تيكور</div>
+
+  <!-- شاشة الدخول وإنشاء الحساب -->
+  <div id="authWrapper">
+    <div class="app-cover">
+      <div class="app-logo">تـ</div>
+      <h1>تيكو شورت</h1>
+      <p>منصتك للمقاطع القصيرة بألوانك المفضلة</p>
+    </div>
+
+    <div class="auth-screen">
+      <div class="auth-card">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">تسجيل الدخول</button>
+          <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">إنشاء حساب</button>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="field">
+            <label>اسم المستخدم أو البريد</label>
+            <input type="text" id="loginUser" placeholder="مثال: waleed" required />
+          </div>
+          <div class="field">
+            <label>كلمة المرور</label>
+            <input type="password" id="loginPass" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-primary">دخول</button>
+        </form>
+
+        <!-- نموذج إنشاء حساب -->
+        <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+          <div class="field">
+            <label>الاسم المعروض</label>
+            <input type="text" id="signupName" placeholder="اسمك في تيكو شورت" required />
+          </div>
+          <div class="field">
+            <label>اسم المستخدم</label>
+            <input type="text" id="signupUser" placeholder="مثال: tiko_user" required />
+          </div>
+          <div class="field">
+            <label>كلمة المرور</label>
+            <input type="password" id="signupPass" placeholder="اختر كلمة مرور" required />
+          </div>
+          <button type="submit" class="btn-primary">إنشاء الحساب</button>
+        </form>
+
+        <button class="btn-guest" onclick="enterGuest()">الدخول كضيف</button>
+        <div class="msg" id="authMsg"></div>
       </div>
     </div>
-    <span class="pill-warn" id="mode-pill">وضع الضيف · مقيد</span>
-  </header>
-
-  <div class="sub-bar">
-    <button class="chip active">الكل</button>
-    <button class="chip">فيديو</button>
   </div>
 
-  <main class="container">
-    <!-- الرئيسية -->
-    <section id="tab-home" class="card">
-      <div class="empty">
-        <div style="font-size:36px;">🎞️</div>
-        <div style="font-weight:800;font-size:18px;">المنصة فارغة حالياً</div>
-        <div class="muted">لا توجد مقاطع أو أصوات مسبقة. يمكنك نشر أول فيديو أو منشور من اختيارك الآن.</div>
-        <button class="btn btn-green" onclick="restrictedNotice()">نشر فيديو الآن</button>
-      </div>
-    </section>
-
-    <!-- الصندوق الوارد -->
-    <section id="tab-inbox" class="card hidden">
-      <div class="row">
-        <h2 style="margin:0;font-size:20px;">الصندوق الوارد</h2>
-        <button class="btn btn-green" style="padding:8px 12px;font-size:12px;" onclick="markRead()">تحديد الكل كمقروء</button>
-      </div>
-      <div class="muted">تنبيهات المتابعين والنشاط الحقيقي بعد النشر</div>
-      <div class="grid-2">
-        <button class="btn btn-green" id="btn-activity" onclick="switchInbox('activity')">النشاط <span id="activity-count">1</span></button>
-        <button class="btn btn-dark" id="btn-followers" onclick="switchInbox('followers')">المتابعون 0</button>
-      </div>
-      <div id="inbox-activity" class="card" style="background:var(--card-2);">
-        <div style="font-weight:700;">بوت تيكو الترحيبي @tiko_welcome</div>
-        <div class="muted">أهلاً ضيف تيكو في تيكو شورت السعودية. هذا التطبيق لا يحتوي على بوتات تفاعل آلية؛ ستظهر المتابعات والأنشطة هنا فقط من التفاعل الحقيقي بعد النشر.</div>
-      </div>
-      <div id="inbox-followers" class="card hidden" style="background:var(--card-2);">
-        <div class="muted" style="text-align:center;">لا توجد تنبيهات متابعين حالياً.</div>
-      </div>
-    </section>
-
-    <!-- حسابي -->
-    <section id="tab-profile" class="card hidden">
-      <div class="banner">
-        <button class="btn btn-dark" style="padding:6px 12px;font-size:12px;" onclick="restrictedNotice()">تغيير البنر</button>
-      </div>
-      <div class="profile-head">
-        <div class="avatar-lg">SA</div>
-        <button class="btn btn-dark" style="padding:6px 14px;font-size:12px;" onclick="restrictedNotice()">تغيير الصورة</button>
-        <div style="font-size:22px;font-weight:800;">ضيف تيكو</div>
-        <div class="muted">@guest_302247</div>
-        <div class="muted">لا توجد سيرة ذاتية بعد.</div>
-        <button class="btn btn-dark" style="width:100%;" onclick="restrictedNotice()">تعديل الملف الشخصي</button>
-      </div>
-      <div class="stats">
-        <div class="stat"><div style="font-weight:800;">0</div><div class="muted">أتابع</div></div>
-        <div class="stat"><div style="font-weight:800;">0</div><div class="muted">المتابعون</div></div>
-        <div class="stat"><div style="font-weight:800;">0</div><div class="muted">إعجابات</div></div>
-      </div>
-      <div class="card" style="background:var(--card-2);text-align:center;font-weight:700;">🪙 رصيد تيكور: 0</div>
-    </section>
-
-    <!-- الإعدادات -->
-    <section id="tab-settings" class="grid hidden" style="gap:14px;">
-      <div class="card">
-        <div class="row">
-          <div>
-            <div style="font-weight:800;font-size:18px;color:var(--amber-text);">شحن عملة تيكور والمحفظة</div>
-            <div style="font-size:22px;font-weight:800;">0 تيكور</div>
-          </div>
-          <div class="muted">إيرادات المدير المالي<br><strong style="color:var(--green-bright);">0.00 ر.س</strong></div>
-        </div>
-        <div class="card" style="background:var(--amber-bg);color:var(--amber-text);font-size:13px;">
-          حساب الضيف مقيد الصلاحيات: لا يمكن شحن أو تحويل تيكور، ولا تعديل الإعدادات أو النشر حتى إنشاء حساب أو تسجيل الدخول.
-        </div>
-        <div class="grid-2">
-          <button class="btn btn-dark" onclick="restrictedNotice()">100 تيكور<br><span class="muted">12.99 ر.س</span></button>
-          <button class="btn btn-dark" onclick="restrictedNotice()">500 تيكور<br><span class="muted">24.99 ر.س</span></button>
-          <button class="btn btn-dark" onclick="restrictedNotice()">2,000 تيكور<br><span class="muted">59.99 ر.س</span></button>
-          <button class="btn btn-dark" onclick="restrictedNotice()">5,000 تيكور<br><span class="muted">99.99 ر.س</span></button>
+  <!-- الواجهة الرئيسية للتطبيق -->
+  <div class="app-main" id="appMain">
+    <div class="top-bar">
+      <div class="brand-row">
+        <div class="mini-logo">تـ</div>
+        <div>
+          <div style="font-weight:800;font-size:17px;">تيكو شورت</div>
+          <div style="font-size:11px;opacity:0.9;">0 تيكور</div>
         </div>
       </div>
+      <div class="user-badge" id="userBadge">ضيف</div>
+    </div>
 
-      <div class="card">
-        <div style="font-weight:800;">العضويات الشهرية</div>
-        <button class="btn btn-dark" style="text-align:right;" onclick="restrictedNotice()">برونزية · 19.99 ر.س</button>
-        <button class="btn btn-dark" style="text-align:right;" onclick="restrictedNotice()">فضية · 49.99 ر.س</button>
-        <button class="btn btn-dark" style="text-align:right;" onclick="restrictedNotice()">ذهبية · 99.99 ر.س</button>
-      </div>
+    <div class="feed-card" id="mainContent">
+      <div style="font-size:40px;margin-bottom:10px;">🎬</div>
+      <h2 style="font-size:18px;margin-bottom:6px;">المنصة فارغة حالياً</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">يمكنك نشر أول فيديو أو منشور من اختيارك الآن.</p>
+      <button class="btn-primary" style="max-width:200px;" onclick="alert('سيتم تفعيل رفع الفيديو قريباً!')">نشر فيديو الآن</button>
+    </div>
 
-      <div class="card">
-        <div style="font-weight:800;">نشر إعلان في تيكو (مراجعة الطاقم)</div>
-        <input type="text" placeholder="عنوان الإعلان" />
-        <button class="btn btn-green" onclick="restrictedNotice()">إرسال للمراجعة والرسوم</button>
-      </div>
-
-      <div class="card">
-        <div class="row">
-          <span class="muted">العرض (سوداء / بيضاء)</span>
-          <button class="btn btn-dark" onclick="toggleTheme()">تبديل الوضع</button>
-        </div>
-        <div class="grid-2">
-          <button class="btn btn-dark" onclick="exportJson()">تصدير JSON</button>
-          <button class="btn btn-dark" onclick="restrictedNotice()">استيراد</button>
-        </div>
-        <button class="btn btn-danger" onclick="restrictedNotice()">حذف الحساب</button>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home" onclick="openTab('home', this)">▶<span>الرئيسية</span></button>
-    <button class="nav-btn" data-tab="inbox" onclick="openTab('inbox', this)">
-      <span class="badge" id="nav-badge">1</span>📥<span>الصندوق الوارد</span>
-    </button>
-    <button class="nav-btn" onclick="restrictedNotice()">➕<span>نشر</span></button>
-    <button class="nav-btn" data-tab="profile" onclick="openTab('profile', this)">👤<span>حسابي</span></button>
-    <button class="nav-btn" data-tab="settings" onclick="openTab('settings', this)">⚙️<span>الإعدادات</span></button>
-  </nav>
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="showTab('home', this)"><span>🏠</span>الرئيسية</button>
+      <button class="nav-item" onclick="showTab('inbox', this)"><span>💬</span>الوارد</button>
+      <button class="nav-item" onclick="alert('ميزة النشر قريباً!')"><span>➕</span>نشر</button>
+      <button class="nav-item" onclick="showTab('profile', this)"><span>👤</span>حسابي</button>
+      <button class="nav-item" onclick="logout()"><span>🚪</span>خروج</button>
+    </div>
+  </div>
 
   <script>
-    function openTab(tab, el) {
-      ['home','inbox','profile','settings'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (el) el.classList.add('active');
+    function switchTab(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+      document.getElementById('authMsg').textContent = '';
     }
-    function switchInbox(mode) {
-      document.getElementById('inbox-activity').classList.toggle('hidden', mode !== 'activity');
-      document.getElementById('inbox-followers').classList.toggle('hidden', mode !== 'followers');
-      document.getElementById('btn-activity').className = 'btn ' + (mode === 'activity' ? 'btn-green' : 'btn-dark');
-      document.getElementById('btn-followers').className = 'btn ' + (mode === 'followers' ? 'btn-green' : 'btn-dark');
+
+    function setMessage(text, color) {
+      const el = document.getElementById('authMsg');
+      el.textContent = text;
+      el.style.color = color;
     }
-    function markRead() {
-      document.getElementById('nav-badge').classList.add('hidden');
-      document.getElementById('activity-count').textContent = '0';
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const user = document.getElementById('signupUser').value.trim();
+      const pass = document.getElementById('signupPass').value;
+
+      localStorage.setItem('tiko_account', JSON.stringify({ name, user, pass }));
+      localStorage.setItem('tiko_session', name);
+      openApp(name);
     }
-    function toggleTheme() {
-      const html = document.documentElement;
-      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const saved = JSON.parse(localStorage.getItem('tiko_account') || 'null');
+
+      if (saved && saved.user === user && saved.pass === pass) {
+        localStorage.setItem('tiko_session', saved.name);
+        openApp(saved.name);
+      } else {
+        setMessage('بيانات الدخول غير صحيحة أو الحساب غير مسجل.', '#e11d48');
+      }
     }
-    function restrictedNotice() {
-      alert('حساب الضيف مقيد الصلاحيات؛ يلزم تسجيل الدخول أو إنشاء حساب.');
+
+    function enterGuest() {
+      localStorage.setItem('tiko_session', 'وضع الضيف');
+      openApp('وضع الضيف');
     }
-    function exportJson() {
-      const blob = new Blob([JSON.stringify({ app: 'tiko-short-sa', mode: 'guest', balance: 0 }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'tiko-short-sa.json'; a.click();
-      URL.revokeObjectURL(url);
+
+    function openApp(displayName) {
+      document.getElementById('authWrapper').classList.add('hidden');
+      document.getElementById('appMain').style.display = 'flex';
+      document.getElementById('userBadge').textContent = displayName;
     }
+
+    function logout() {
+      localStorage.removeItem('tiko_session');
+      document.getElementById('appMain').style.display = 'none';
+      document.getElementById('authWrapper').classList.remove('hidden');
+    }
+
+    function showTab(tab, btn) {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const content = document.getElementById('mainContent');
+      if (tab === 'home') {
+        content.innerHTML = `<div style="font-size:40px;margin-bottom:10px;">🎬</div><h2 style="font-size:18px;margin-bottom:6px;">المنصة فارغة حالياً</h2><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">يمكنك نشر أول فيديو أو منشور من اختيارك الآن.</p><button class="btn-primary" style="max-width:200px;" onclick="alert('سيتم تفعيل رفع الفيديو قريباً!')">نشر فيديو الآن</button>`;
+      } else if (tab === 'inbox') {
+        content.innerHTML = `<div style="font-size:40px;margin-bottom:10px;">💬</div><h2 style="font-size:18px;margin-bottom:6px;">صندوق الوارد</h2><p style="font-size:13px;color:var(--muted);">لا توجد رسائل جديدة حالياً.</p>`;
+      } else if (tab === 'profile') {
+        const name = localStorage.getItem('tiko_session') || 'ضيف';
+        content.innerHTML = `<div class="app-logo" style="margin-bottom:12px;">تـ</div><h2 style="font-size:19px;">${name}</h2><p style="font-size:13px;color:var(--muted);margin-top:6px;">مرحباً بك في تيكو شورت</p>`;
+      }
+    }
+
+    // استرجاع الجلسة إذا كان مسجلاً الدخول
+    const currentSession = localStorage.getItem('tiko_session');
+    if (currentSession) openApp(currentSession);
   </script>
 </body>
 </html>
